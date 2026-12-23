@@ -1,0 +1,75 @@
+# dsh-platinum bundle patch, applied over dsh-base after
+# `dsh plugin --profile <name> add <this package>`.
+#
+# It moves the agent's shell and file tools into one Platinum sandbox (a Linux
+# microVM). The harness, the model connection and session storage stay on this
+# machine.
+#
+# Override settings in the profile's own cordis.patch.yml, for example:
+#
+#   - id: platinum
+#     config:
+#       template: pt-base
+#       ttlSeconds: 3600
+#       keep: false
+#
+# The API key is read only from the PLATINUM_API_KEY environment variable.
+
+# Host providers whose work moves into the sandbox.
+- id: bash-sandbox
+  disabled: true
+
+- id: fs-sandbox
+  disabled: true
+
+- id: spill-local
+  disabled: true
+
+# PowerShell and the glob/grep tools spawn programs on this machine (pwsh, the
+# packaged ripgrep) against host paths; in the sandbox, bash runs grep and find.
+- id: pwsh-sandbox
+  disabled: true
+
+- id: tool-pwsh
+  disabled: true
+
+- id: tool-fs-search
+  disabled: true
+
+# The programmatic tool calling runtime runs model-written code in Node
+# processes on this machine, so it and the workflow tool built on it are off.
+- id: ptc-runtime
+  disabled: true
+
+- id: workflow-ptc
+  disabled: true
+
+- id: tool-workflow
+  disabled: true
+
+# Permission presets pair each preset with a file-effect sandbox mode and refuse
+# to load over a shell executor that does not confine. Inside the sandbox the
+# commands are not confined by those modes (the microVM is the boundary), so the
+# presets row is off; `--permission-mode` is not available with this bundle.
+- id: permission
+  disabled: true
+
+- insert:
+    - id: platinum
+      name: 'dsh-platinum/service'
+      config:
+        template: pt-base
+        ttlSeconds: 3600
+        keep: false
+        workdir: /workspace
+
+    - id: platinum-fs
+      name: 'dsh-platinum/fs'
+
+    - id: platinum-shell
+      name: 'dsh-platinum/shell'
+      config:
+        timeoutMs: 120000
+
+    - id: platinum-spill
+      name: 'dsh-platinum/spill-store'

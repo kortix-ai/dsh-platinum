@@ -1,0 +1,94 @@
+{
+  "name": "dsh-platinum",
+  "version": "0.1.0",
+  "description": "Run DeepSeek Harness shell and file tools in a Platinum microVM sandbox",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kortix-ai/dsh-platinum.git"
+  },
+  "homepage": "https://github.com/kortix-ai/dsh-platinum#readme",
+  "bugs": {
+    "url": "https://github.com/kortix-ai/dsh-platinum/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "sandbox",
+    "microvm",
+    "platinum"
+  ],
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./service": {
+      "types": "./dist/plugin/service.d.ts",
+      "default": "./dist/plugin/service.js"
+    },
+    "./fs": {
+      "types": "./dist/plugin/fs.d.ts",
+      "default": "./dist/plugin/fs.js"
+    },
+    "./shell": {
+      "types": "./dist/plugin/shell.d.ts",
+      "default": "./dist/plugin/shell.js"
+    },
+    "./spill-store": {
+      "types": "./dist/plugin/spill-store.d.ts",
+      "default": "./dist/plugin/spill-store.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run tests/unit",
+    "test:live": "vitest run tests/live/sandbox.live.test.ts"
+  },
+  "dependencies": {
+    "@platinum-dev/sdk": "0.13.7"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-fs": ">=0.3.0-rc.4 <0.4.0-0",
+    "@deepseek-ai/dsh-shell": ">=0.3.0-rc.4 <0.4.0-0",
+    "@deepseek-ai/dsh-spill": ">=0.3.0-rc.4 <0.4.0-0",
+    "@deepseek-ai/dsh-util-file-operations": ">=0.3.0-rc.4 <0.4.0-0",
+    "@deepseek-ai/schemastery": "~3.20.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-brand": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-fs": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-fs-patch": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-sandbox": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-shell": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-spill": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-subprocess": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-util-file-operations": "0.3.0-rc.4",
+    "@deepseek-ai/schemastery": "3.20.1",
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}
