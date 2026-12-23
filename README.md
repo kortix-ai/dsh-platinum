@@ -188,23 +188,24 @@ sandbox is gone afterwards.
 Measured on 2026-12-23 against Platinum's Dev API from a machine in Europe, with
 `@deepseek-ai/dsh@0.3.0-rc.4` and `pt-base`.
 
-`node tests/live/e2e.mjs`: a `dsh --profile headless --json` session, the plugin installed with
+`DSH_PLATINUM_SPEC=github:kortix-ai/dsh-platinum node tests/live/e2e.mjs`: a
+`dsh --profile headless --json` session, the plugin installed from this repository with
 `dsh plugin add`, ten scripted model turns. Times are from the harness's `tool_call` event to its
 `tool_result` event:
 
 ```text
-install             exit 0 (dsh plugin --profile headless add file:<checkout>)
-session             exit 0 in 43.3 s, sandbox sbx_01MAJHFB304636AMR0P610CPNS (pt-base, TTL 1 h)
+install             exit 0 in 10.4 s (dsh plugin --profile headless add github:kortix-ai/dsh-platinum)
+session             exit 0 in 41.6 s, sandbox sbx_01MAJHMNXNRXM7M8C7ZKMDDPE3 (pt-base, TTL 1 h)
 bash        0.23 s  Linux aec-sandbox 6.8.0-88-generic ... x86_64 GNU/Linux | Debian GNU/Linux 13 (trixie) | cwd=/workspace user=root
-write       0.58 s  /workspace/notes/hello.txt: Created file
-read        0.36 s  1: hello from a DeepSeek Harness session
-edit        0.50 s  The file /workspace/notes/hello.txt has been updated successfully.
-bash        0.21 s  goodbye from a DeepSeek Harness session | f7611863...  notes/hello.txt
-bash (bg)   0.13 s  started background job bash-9312470d69534452
-job_output  0.01 s  tick 1 ... tick 5 | [status: running]
-job_output  0.01 s  tick 6 | [status: completed, exit code: 0]
-bash        0.19 s  [stderr] about to fail | ls: cannot access '/no/such/path': No such file or directory | [exit code: 7]
-after exit          GET /v1/sandboxes/sbx_01MAJHFB304636AMR0P610CPNS -> 404
+write       0.53 s  /workspace/notes/hello.txt: Created file
+read        0.31 s  1: hello from a DeepSeek Harness session
+edit        0.46 s  The file /workspace/notes/hello.txt has been updated successfully.
+bash        0.19 s  goodbye from a DeepSeek Harness session | f7611863...  notes/hello.txt
+bash (bg)   0.12 s  started background job bash-b6541fe64e584947
+job_output  0.00 s  tick 1 ... tick 5 | [status: running]
+job_output  0.00 s  tick 6 | [status: completed, exit code: 0]
+bash        0.24 s  [stderr] about to fail | ls: cannot access '/no/such/path': No such file or directory | [exit code: 7]
+after exit          GET /v1/sandboxes/sbx_01MAJHMNXNRXM7M8C7ZKMDDPE3 -> 404
 ```
 
 `npm run test:live` (the providers alone): sandbox ready in 1.2 s, `uname` 155 ms, write 309 ms,
