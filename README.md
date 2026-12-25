@@ -221,3 +221,7 @@ Deleting the sandbox at the end removes all of it.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## See also
+
+- [DeepSeek Harness plugin directory](https://agentharnessguide.com/deepseek-harness-plugins/) and [remote sandbox guide](https://agentharnessguide.com/deepseek-harness-remote-sandbox/)
